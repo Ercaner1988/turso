@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.8.4 -- 2026-11-20
+
+### Updated
+
+* ci: build macOS release binaries on macos-15 runners (Pekka Enberg)
+* deps: update rustls to 0.23.45 to reject misaligned TLS 1.3 handshake messages (Pekka Enberg)
+
+### Fixed
+
+* core/translate: read the UPSERT DO UPDATE before image before the write (Jussi Saurio)
+* core/statement: only roll back autocommit transaction after schema update (Pekka Enberg)
+* bindings/javascript: bind statement parameters while holding the exec lock (turso-github-handyman)
+* core/translate: open a statement savepoint for UPDATEs that change the rowid (Nikita Sivukhin)
+* core/translate: collect DELETE rowids first when an FK action can fire (Pere Diaz Bou)
+
+## 0.8.3 -- 2026-10-12
+
+### Fixed
+
+* core/mvcc: publish upgraded logical-log header only after its write succeeds (roboturso)
+* core/mvcc: keep finalized state of transactions still in txs during GC (Pekka Enberg)
+* core/mvcc: keep late commits in the logical log on passive-flag TRUNCATE (roboturso)
+* core/mvcc: make B-tree deletion and conflict checking atomic (Pedro Muniz)
+* core/mvcc: stop AUTOINCREMENT from overwriting a row inserted with explicit id 1 (Jussi Saurio)
+* core/mvcc: skip a redundant index seek only for a key that matches one row (Jussi Saurio)
+* core/vdbe: refuse to switch to or from MVCC inside a transaction (Jussi Saurio)
+* sync: order replayed schema operations per-transaction (Mikaël Francoeur)
+
 ## 0.8.2 -- 2026-10-06
 
 ### Updated

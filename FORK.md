@@ -1,13 +1,12 @@
 # Ercaner1988/turso — `yerel-0.8` dalı
 
-Bu dal [tursodatabase/turso](https://github.com/tursodatabase/turso) `v0.8.2` etiketinin üstünde, upstream'den **yalnızca aşağıdaki farkları** taşır. Başka her şey upstream ile aynıdır; yeni sürüm çıktıkça bu dal upstream'in 0.8 hattına yeniden dayandırılır.
+Bu dal [tursodatabase/turso](https://github.com/tursodatabase/turso) `v0.8.4` etiketinin üstünde, upstream'den **yalnızca aşağıdaki farkları** taşır.
 
 | Fark | Kaynak |
 | --- | --- |
 | `BTreeCursor::count`: iç sayfalarda sol-çocuk sayfa okuması iyileştirmesi + clippy düzeltmesi (2 commit) | upstream PR [tursodatabase/turso#8982](https://github.com/tursodatabase/turso/pull/8982) |
-| `sync: order replayed schema operations per-transaction` birleştirmesi | upstream `v0.8` dalından (`124803b07`), sürüm artırımı olmadan |
 
-Sürüm `0.8.2` kalır; böylece `turso = "0.8"` isteği `[patch.crates-io]` ile bu dala yönlendirilebilir.
+Paket sürümü `0.8.4`; `turso = "0.8"` isteği `[patch.crates-io]` ile bu dala yönlendirilebilir.
 
 ## Neden `main` değil
 
@@ -23,4 +22,4 @@ turso = { git = "https://github.com/Ercaner1988/turso", branch = "yerel-0.8" }
 
 ## Upstream'i izleme
 
-`main` dalı upstream `main` ile aynı tutulur; bu dosyadaki fark yalnızca `yerel-0.8` dalındadır.
+`yerel-0.8` dalı upstream’in kararlı `0.8.x` sürümlerini izler. `main` ayrı tutulur.
